@@ -22,6 +22,7 @@
 
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/interacciones.js" type="module"></script>
+    <script src="js/recomendados.js" type="module"></script>
 </head>
 
 <body>
@@ -118,6 +119,18 @@
 
         </section>
 
+        <section class="recomendados pagina--informativa" aria-labelledby="titulo-recomendados">
+            <h2 id="titulo-recomendados">Recomendados del café</h2>
+            <p id="estado-recomendados" role="status"></p>
+
+            <button id="reintentar-recomendados" class="boton carta__reintentar" type="button" hidden>
+                Volver a intentar
+            </button>
+
+            <ul id="lista-recomendados" class="carta__productos"></ul>
+
+            <noscript>Activa JavaScript para ver los recomendados.</noscript>
+        </section>
 
         <!-- Listado de accesos directos -->
         <section class="destacados">
@@ -195,6 +208,10 @@
             Versión del software
             <strong>1.0.0</strong>
         </p>
+
+        <nav class="navegacion" aria-label="Acceso del personal">
+            <a href="pages/admin.php">Administración</a>
+        </nav>
 
     </footer>
 

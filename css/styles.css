@@ -943,3 +943,58 @@ textarea.formulario__control {
 .carta__reintentar[hidden] {
     display: none;
 }
+
+/* Recomendados de Inicio y ficha de producto */
+.producto__enlace {
+    align-self: flex-start;
+}
+
+.recomendados {
+    text-align: center;
+}
+
+.recomendados .carta__productos {
+    justify-content: center;
+}
+
+.recomendados .producto {
+    max-width: 22rem;
+    text-align: left;
+}
+
+.ficha__volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-enlace);
+}
+
+.producto__enlace:focus-visible,
+.ficha__volver:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+}
+
+.ficha:not([hidden]) {
+    display: grid;
+    align-items: center;
+    gap: var(--separacion);
+}
+
+.ficha__imagen {
+    width: 100%;
+    height: clamp(14rem, 32vw, 24rem);
+    object-fit: contain;
+}
+
+.ficha__contenido {
+    display: grid;
+    justify-items: start;
+    gap: var(--espaciado-pequeno);
+}
+
+@media (min-width: 768px) {
+    .ficha {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del producto | Café Aroma</title>
+    <meta name="description"
+        content="Consulta la foto, la descripción y el precio de un producto del menú de Café Aroma.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/interacciones.js" type="module"></script>
+    <script src="../js/producto.js" type="module"></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <p class="marca">Café Aroma</p>
+        <div class="encabezado__acciones">
+            <button class="encabezado__boton encabezado__boton--menu" id="boton-menu" type="button"
+                aria-controls="navegacion-principal" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span>Menú</span>
+            </button>
+
+            <button class="encabezado__boton" id="boton-tema" type="button" hidden>
+                Modo oscuro
+            </button>
+        </div>
+
+        <nav class="encabezado__nav" id="navegacion-principal" aria-label="Navegación principal">
+            <ul class="navegacion">
+
+                <li><a href="../index.html">Inicio</a></li>
+
+                <li><a href="menu.html">Menú</a></li>
+
+                <li><a href="nosotros.html">Nosotros</a></li>
+
+                <li><a href="galeria.html">Galería</a></li>
+
+                <li><a href="contacto.html">Contacto</a></li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main id="contenido-principal" class="pagina pagina--informativa">
+        <a id="volver-menu" class="ficha__volver" href="menu.html">Volver al menú</a>
+
+        <h1 id="nombre-producto">Detalle del producto</h1>
+        <p id="estado-producto" role="status"></p>
+
+        <button id="reintentar-producto" class="boton carta__reintentar" type="button" hidden>
+            Volver a intentar
+        </button>
+
+        <div id="ficha-producto" class="tarjeta-info ficha" hidden>
+            <img id="imagen-producto" class="ficha__imagen" alt="">
+
+            <div class="ficha__contenido">
+                <span id="etiqueta-producto" class="producto__etiqueta" hidden>
+                    Recomendado
+                </span>
+                <p id="descripcion-producto"></p>
+                <p id="precio-producto" class="producto__precio"></p>
+            </div>
+        </div>
+
+        <noscript>Activa JavaScript para consultar la ficha.</noscript>
+    </main>
+
+
+    <footer>
+
+        <p>Café Aroma &copy; 2026</p>
+
+        <p>Versión del software <strong>1.0.0</strong></p>
+
+    </footer>
+
+</body>
+
+</html>
