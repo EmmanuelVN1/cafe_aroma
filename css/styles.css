@@ -1025,3 +1025,20 @@ textarea.formulario__control {
 #editor-producto { margin-block: 1.5rem; }
 #form-producto select, #form-producto input, #form-producto textarea { max-width: 100%; }
 #estado-admin:empty, #error-producto:empty { display: none; }
+
+body:has(> footer) {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+body > main.pagina--informativa {
+    width: 100%;
+}
+
+@media (width < 768px) {
+    body.layout {
+        grid-template-rows: auto auto 1fr auto;
+    }
+}
