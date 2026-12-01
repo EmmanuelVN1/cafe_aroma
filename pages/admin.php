@@ -59,6 +59,9 @@ $titulo = $enPanel ? 'Panel de administración' : 'Acceso de administración';
 
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../js/interacciones.js" type="module"></script>
+    <?php if ($enPanel && $productos !== null): ?>
+        <script src="../js/admin-productos.js" type="module"></script>
+    <?php endif; ?>
 </head>
 
 <body>
@@ -89,22 +92,7 @@ $titulo = $enPanel ? 'Panel de administración' : 'Acceso de administración';
                 </button>
             </form>
 
-            <?php if ($productos !== null): ?>
-                <h2>Productos del menú</h2>
-
-                <?php if (!$productos): ?>
-                    <p>Todavía no hay productos.</p>
-                <?php else: ?>
-                    <ul>
-                        <?php foreach ($productos as $producto): ?>
-                            <li>
-                                <?= htmlspecialchars($producto['nombre']) ?>
-                                <?= $producto['recomendado'] ? ' · Recomendado en Inicio' : '' ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
-            <?php endif; ?>
+            <?php if ($productos !== null) { require __DIR__ . '/panel-productos.php'; } ?>
 
         <?php else: ?>
             <form class="formulario" method="post">

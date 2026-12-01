@@ -1,3 +1,12 @@
+const formatoMoneda = new Intl.NumberFormat("es-MX", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
+export function formatearPrecio(valor) {
+    return "$" + formatoMoneda.format(valor) + " MXN";
+}
+
 export async function consultarProductos(id = null) {
     const url = new URL("../api/productos.php", import.meta.url);
 
@@ -43,6 +52,16 @@ export function iniciarMenu(alCargar) {
             const productos = await consultarProductos();
             const tarjetas = productos.map((producto) => crearTarjeta(producto, "h2"));
             lista.replaceChildren(...tarjetas);
+            const accesos = productos.map((producto) => {
+                const item = document.createElement("li");
+                const enlace = document.createElement("a");
+                enlace.className = "opciones__enlace";
+                enlace.href = "#" + producto.id;
+                enlace.textContent = producto.nombre;
+                item.append(enlace);
+                return item;
+            });
+            document.querySelector("#accesos-productos").replaceChildren(...accesos);
 
             estado.textContent = productos.length === 0
                 ? "Por el momento no hay productos disponibles."
@@ -58,6 +77,7 @@ export function iniciarMenu(alCargar) {
             }
         } catch (error) {
             lista.replaceChildren();
+            document.querySelector("#accesos-productos").replaceChildren();
             estado.textContent = "No pudimos cargar el menú. Inténtalo de nuevo.";
             reintentar.hidden = false;
             console.error("Error al cargar el menú:", error);
@@ -102,7 +122,7 @@ export function crearTarjeta(producto, nivelTitulo) {
         tarjeta.append(etiqueta);
     }
 
-    const titulo = document.createElement("h2");
+    const titulo = document.createElement(nivelTitulo === "h3" ? "h3" : "h2");
     titulo.className = "producto__titulo";
     titulo.textContent = producto.nombre;
 
@@ -112,7 +132,7 @@ export function crearTarjeta(producto, nivelTitulo) {
 
     const precio = document.createElement("p");
     precio.className = "producto__precio";
-    precio.textContent = `$${producto.precio} MXN`;
+    precio.textContent = formatearPrecio(producto.precio);
 
     const enlace = document.createElement("a");
     const ficha = new URL("../pages/producto.html", import.meta.url);

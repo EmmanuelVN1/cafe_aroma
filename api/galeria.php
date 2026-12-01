@@ -2,12 +2,20 @@
 
 require __DIR__ . '/helpers.php';
 require __DIR__ . '/db.php';
+require __DIR__ . '/sesion.php';
+require __DIR__ . '/modelos/galeria.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 if (!in_array($metodo, ['GET', 'POST', 'PUT', 'DELETE'], true)) {
     header('Allow: GET, POST, PUT, DELETE');
     responder(405, ['error' => 'Método no permitido.']);
+}
+
+if ($metodo !== 'GET') {
+    autorizarEscritura();
+} elseif (isset($_SESSION['admin_id'])) {
+    header('X-CSRF-Token: ' . $_SESSION['csrf']);
 }
 
 try {
@@ -30,21 +38,18 @@ try {
     $pdo = conectar();
 
     if ($metodo === 'GET') {
-        if ($id !== null) {
-            responder(200, buscarFoto($pdo, $id));
+        if ($id === null) {
+            responder(200, listarFotos($pdo));
         }
-
-        $consulta = $pdo->query(
-            'SELECT id, titulo, categoria, imagen, descripcion FROM fotos ORDER BY id'
-        );
-        responder(200, $consulta->fetchAll());
+        $foto = buscarFoto($pdo, $id);
+        if (!$foto) {
+            responder(404, ['error' => 'No se encontró una foto con ese id.']);
+        }
+        responder(200, $foto);
     }
 
     if ($metodo === 'DELETE') {
-        $consulta = $pdo->prepare('DELETE FROM fotos WHERE id = ?');
-        $consulta->execute([$id]);
-
-        if ($consulta->rowCount() === 0) {
+        if (!eliminarFoto($pdo, $id)) {
             responder(404, ['error' => 'No se encontró una foto con ese id.']);
         }
 
@@ -82,24 +87,11 @@ try {
         responder(422, ['error' => 'Elige una imagen disponible en la cafetería.']);
     }
 
-    if ($metodo === 'POST') {
-        $consulta = $pdo->prepare(
-            'INSERT INTO fotos (titulo, categoria, imagen, descripcion) VALUES (?, ?, ?, ?)'
-        );
-        $consulta->execute([$titulo, $categoria, $imagen, $descripcion]);
-
-        responder(201, buscarFoto($pdo, (int) $pdo->lastInsertId()));
+    $foto = guardarFoto($pdo, $metodo === 'POST' ? null : $id, [$titulo, $categoria, $imagen, $descripcion]);
+    if ($foto === null) {
+        responder(404, ['error' => 'No se encontró una foto con ese id.']);
     }
-
-    if ($metodo === 'PUT') {
-        $consulta = $pdo->prepare(
-            'UPDATE fotos SET titulo = ?, categoria = ?, imagen = ?, descripcion = ? WHERE id = ?'
-        );
-        $consulta->execute([$titulo, $categoria, $imagen, $descripcion, $id]);
-
-        responder(200, buscarFoto($pdo, $id));
-    }
-
+    responder($metodo === 'POST' ? 201 : 200, $foto);
 } catch (Throwable $error) {
     error_log($error->getMessage());
     responder(500, ['error' => 'No se pudo leer o guardar la galería. Inténtalo de nuevo.']);

@@ -1,4 +1,4 @@
-import { consultarProductos } from "./menu.js";
+import { consultarProductos, formatearPrecio } from "./menu.js";
 
 const id = new URLSearchParams(location.search).get("id");
 const estado = document.querySelector("#estado-producto");
@@ -26,7 +26,7 @@ async function cargarFicha() {
         document.title = `${producto.nombre} | Café Aroma`;
 
         document.querySelector("#descripcion-producto").textContent = producto.descripcion;
-        document.querySelector("#precio-producto").textContent = `$${producto.precio} MXN`;
+        document.querySelector("#precio-producto").textContent = formatearPrecio(producto.precio);
         document.querySelector("#etiqueta-producto").hidden = !producto.recomendado;
 
         const imagen = document.querySelector("#imagen-producto");

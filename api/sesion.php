@@ -35,3 +35,13 @@ function cambiarAcceso(?int $id): void
     header('Location: admin.php', true, 303);
     exit;
 }
+
+function autorizarEscritura(): void
+{
+    if (!isset($_SESSION['admin_id'])) {
+        responder(401, ['error' => 'Inicia sesión para modificar el sitio.']);
+    }
+    if (!tokenValido($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) {
+        responder(403, ['error' => 'El formulario venció. Recarga la página y vuelve a intentarlo.']);
+    }
+}

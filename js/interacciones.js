@@ -106,11 +106,11 @@ if (buscador && resultadoBusqueda) {
     iniciarMenu(filtrarProductos);
 
     // Los accesos laterales vuelven a mostrar la carta antes de ir al producto.
-    document.querySelectorAll(".opciones__enlace").forEach((enlace) => {
-        enlace.addEventListener("click", () => {
+    document.querySelector("#accesos-productos")?.addEventListener("click", (evento) => {
+        if (evento.target.closest("a")) {
             buscador.value = "";
             filtrarProductos();
-        });
+        }
     });
 }
 

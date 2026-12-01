@@ -5,6 +5,9 @@ const formulario = document.querySelector("#formulario-foto");
 const guardar = document.querySelector("#guardar-foto");
 const resultado = document.querySelector("#resultado-foto");
 
+let token = null;
+const gestion = document.querySelector("#gestion-fotos");
+
 async function pedirGaleria(opciones = {}) {
     let respuesta;
     let datos;
@@ -23,6 +26,10 @@ async function pedirGaleria(opciones = {}) {
         throw new Error(datos.error || "No se pudo completar la solicitud.");
     }
 
+    if (!opciones.method) {
+        token = respuesta.headers.get("X-CSRF-Token");
+        gestion.hidden = !token;
+    }
     return datos;
 }
 
@@ -58,7 +65,7 @@ async function cargarGaleria() {
 
         lista.replaceChildren(...fotos.map(crearFigura));
         estado.textContent = fotos.length ? "" : "Todavía no hay fotos.";
-        guardar.disabled = false;
+        guardar.disabled = !token;
     } catch (error) {
         estado.textContent = error.message;
         reintentar.hidden = false;
@@ -68,7 +75,7 @@ async function cargarGaleria() {
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    if (guardar.disabled) return;
+    if (guardar.disabled || !token) return;
 
     const datos = Object.fromEntries(new FormData(formulario));
     guardar.disabled = true;
@@ -79,7 +86,7 @@ formulario.addEventListener("submit", async (evento) => {
     try {
         creada = await pedirGaleria({
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
             body: JSON.stringify(datos)
         });
     } catch (error) {
